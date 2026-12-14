@@ -68,7 +68,7 @@ export default function AdminScreen({ user, onLogout }) {
       locations={[0, 0.4, 0.75, 1]}
       style={styles.container}
     >
-      {/* Шапка */}
+     
       <View style={styles.header}>
         <View>
           <Text style={styles.headerTitle}>Админка</Text>
@@ -79,7 +79,6 @@ export default function AdminScreen({ user, onLogout }) {
         </View>
       </View>
 
-      {/* Контент вкладки */}
       <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={{ flexGrow: 1 }}
@@ -95,7 +94,7 @@ export default function AdminScreen({ user, onLogout }) {
         {renderTab()}
       </ScrollView>
 
-      {/* Нижние табы */}
+  
       <View style={styles.tabBar}>
         {TABS.map(t => {
           const active = tab === t.key;
