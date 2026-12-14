@@ -33,7 +33,6 @@ export default function ResponsesScreen({ user }) {
   const [loading, setLoading] = useState(isStudent || isCustomer);
   const [error, setError] = useState('');
 
-  // Обновляем список каждый раз, когда открывают вкладку
   useFocusEffect(
     useCallback(() => {
       if (!isStudent && !isCustomer) return undefined;
@@ -57,7 +56,7 @@ export default function ResponsesScreen({ user }) {
     }
   };
 
-  // Анимация хедера
+
   const headerStyle = useAnimatedStyle(() => {
     const p = progress ? progress.value : 0;
     return { 
@@ -67,7 +66,7 @@ export default function ResponsesScreen({ user }) {
 
   return (
     <View style={styles.container}>
-      {/* Хедер с овалом и переливом */}
+
       <View style={[styles.header, { paddingTop: insets.top + 14 }]}>
         <Animated.View style={[styles.headerPill, headerStyle]}>
           <Text style={[styles.headerTitle, { fontFamily: fonts.bold }]}>Отклики</Text>
