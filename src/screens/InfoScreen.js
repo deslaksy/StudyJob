@@ -27,7 +27,7 @@ export default function InfoScreen({ user }) {
   useEffect(() => { load(); }, []);
 
   const headerStyle = useAnimatedStyle(() => {
-    // Если progress нет, берем 0
+
     const p = progress ? progress.value : 0;
     return { 
       backgroundColor: withTiming(interpolateColor(p, [0, 1, 2, 3], TAB_COLORS), { duration: 200 }) 
