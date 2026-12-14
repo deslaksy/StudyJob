@@ -4,7 +4,6 @@ import { API_URL } from './config';
 let counter = Date.now();
 const genId = () => ++counter;
 
-// ============ ЗАПРОСЫ К СЕРВЕРУ ============
 async function request(path, { method = 'GET', body, auth = false } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (auth) {
@@ -27,7 +26,6 @@ async function request(path, { method = 'GET', body, auth = false } = {}) {
   if (!res.ok) throw new Error(data.error || 'Ошибка сервера');
   return data;
 }
-// ============ ПРОВЕРКА EMAIL ============
 
 const ALLOWED_DOMAINS = [
   'yandex.ru', 'ya.ru', 'mail.ru', 'inbox.ru', 'list.ru',
@@ -66,7 +64,7 @@ export function validateEmail(email) {
 
   return { ok: true, email: trimmed };
 }
-// ============ РЕГИСТРАЦИЯ ============
+
 export async function register(data) {
   const check = validateEmail(data.email);
   if (!check.ok) throw new Error(check.reason);
@@ -86,7 +84,7 @@ export async function register(data) {
   return result;
 }
 
-// ============ ВХОД ============
+
 export async function login(data) {
   const result = await request('/auth/login', {
     method: 'POST',
@@ -96,7 +94,7 @@ export async function login(data) {
   return result;
 }
 
-// ============ ВОССТАНОВЛЕНИЕ ПАРОЛЯ ============
+
 export async function forgotPassword(email) {
   return request('/auth/forgot', {
     method: 'POST',
@@ -111,7 +109,7 @@ export async function resetPassword(email, code, newPassword) {
   });
 }
 
-// ============ АДМИНКА ============
+
 export async function fetchAdminOverview() {
   return request('/admin/overview', { auth: true });
 }
@@ -129,7 +127,7 @@ export async function markNotificationsRead() {
   return request('/notifications/read-all', { method: 'POST', auth: true });
 }
 
-// ============ ПРОФИЛЬ ============
+
 export function avatarUri(user) {
   return user && user.avatar_url ? `${API_URL}${user.avatar_url}` : null;
 }
@@ -151,7 +149,7 @@ export async function removeAvatar() {
   return user;
 }
 
-// ============ ВАКАНСИИ ============
+
 export async function fetchVacancies() {
   return request('/vacancies');
 }
@@ -175,12 +173,12 @@ export async function createVacancy(data) {
   });
 }
 
-// Демо-вакансий больше нет, функция оставлена, чтобы не сломать админ-экран
+
 export async function deleteDemoVacancies() {
   return { deleted: 0 };
 }
 
-// ============ ОТКЛИКИ ============
+
 export async function respondToVacancy(vacancyId) {
   return request('/responses', {
     method: 'POST',
@@ -193,7 +191,6 @@ export async function fetchMyResponses() {
   return request('/responses/me', { auth: true });
 }
 
-// Для заказчика: отклики на его вакансии
 export async function fetchIncomingResponses() {
   return request('/responses/incoming', { auth: true });
 }
@@ -206,7 +203,7 @@ export async function setResponseStatus(id, status) {
   });
 }
 
-// ============ ИНФОРМАЦИЯ О ПОЛЬЗОВАТЕЛЕ ============
+
 export async function fetchMe() {
   const { user } = await request('/auth/me', { auth: true });
 
@@ -223,12 +220,12 @@ export async function fetchMe() {
   };
 }
 
-// ============ КОЛЛЕДЖ ============
+
 export async function fetchCollegeOverview() {
   return request('/college/students', { auth: true });
 }
 
-// ============ СПЕЦИАЛЬНОСТИ ============
+
 
 export const SPECIALTIES = [
   { key: 'all', label: 'Все', full: 'Все' },
@@ -254,7 +251,6 @@ export const POPULAR_QUERIES = [
   'Монтаж видео',
 ];
 
-// ============ ИСТОРИЯ ПОИСКА ============
 
 const SEARCH_HISTORY_KEY = '@studyjob_search_history';
 
@@ -281,16 +277,15 @@ export async function clearSearchHistory() {
   await AsyncStorage.removeItem(SEARCH_HISTORY_KEY);
 }
 
-// ============ ФИЛЬТР ВАКАНСИЙ ============
 
 export function filterVacancies(vacancies, { query, specialty }) {
   return vacancies.filter(v => {
-    // Фильтр по специальности
+
     if (specialty && specialty !== 'all') {
       if (v.specialty !== specialty) return false;
     }
 
-    // Фильтр по тексту
+
     if (query && query.trim()) {
       const q = query.toLowerCase().trim();
       const match =
