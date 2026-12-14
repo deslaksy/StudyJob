@@ -41,7 +41,6 @@ export default function NotificationsScreen({ navigation }) {
       const data = await fetchNotifications();
       setItems(data.items);
       setError('');
-      // Непрочитанные остаются подсвеченными на этом открытии, но на сервере уже отмечаются прочитанными
       if (data.unread > 0) markNotificationsRead().catch(() => {});
     } catch (e) {
       setError(e.message);
