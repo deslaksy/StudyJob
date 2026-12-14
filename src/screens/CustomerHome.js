@@ -47,7 +47,7 @@ export default function CustomerHome({ user }) {
           </Text>
         </View>
 
-        {/* Кнопка "Создать вакансию" */}
+   
         <TouchableOpacity
           onPress={() => setShowForm(!showForm)}
           style={styles.toggleWrap}
@@ -65,7 +65,7 @@ export default function CustomerHome({ user }) {
           </View>
         </TouchableOpacity>
 
-        {/* Форма */}
+
         {showForm && (
           <View style={styles.form}>
             <Text style={[styles.sectionTitle, { fontFamily: fonts.semiBold }, textShadowSoft]}>
@@ -119,7 +119,7 @@ export default function CustomerHome({ user }) {
           </View>
         )}
 
-        {/* Мои вакансии */}
+    
         <Text style={[styles.sectionTitle, { fontFamily: fonts.semiBold }, textShadowSoft]}>
           Мои вакансии
         </Text>
