@@ -21,7 +21,7 @@ import { fonts } from '../theme';
 const TAB_COLORS = ['#64D100', '#3EA03E', '#247F2D', '#1A5A2A'];
 const GRADIENT = ['#247F2D', '#64D100'];
 
-// Цвета статусов подобраны так, чтобы читались на зелёном
+
 const STATUS = {
 sent: { label: 'Отправлен', color: 'rgba(255,255,255,0.85)' },
 viewed: { label: 'Просмотрен', color: '#FFF3B0' },
@@ -49,7 +49,7 @@ return fetchCollegeOverview()
 
 useFocusEffect(useCallback(() => { load(); }, [load]));
 
-// Тот же анимированный цвет шапки, что и на главной
+
 const headerStyle = useAnimatedStyle(() => {
 const p = progress ? progress.value : 0;
 return {
