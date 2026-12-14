@@ -18,7 +18,7 @@ export default function AccountScreen({ user, onLogout }) {
   const { progress } = useTabColor();
   const [unread, setUnread] = useState(0);
 
-  // Число непрочитанных уведомлений обновляем при каждом открытии вкладки
+
   useFocusEffect(
     useCallback(() => {
       let alive = true;
@@ -38,7 +38,7 @@ export default function AccountScreen({ user, onLogout }) {
 
   const soon = (t) => Alert.alert(t, 'Раздел появится в следующих версиях.');
 
-  // Анимация цвета хедера
+
   const headerStyle = useAnimatedStyle(() => {
     const p = progress ? progress.value : 0;
     return { backgroundColor: interpolateColor(p, [0, 1, 2, 3], TAB_COLORS) };
@@ -46,7 +46,7 @@ export default function AccountScreen({ user, onLogout }) {
 
   return (
     <View style={styles.container}>
-      {/* Хедер с овалом и переливом */}
+
       <View style={[styles.header, { paddingTop: insets.top + 14 }]}>
         <Animated.View style={[styles.headerPill, headerStyle]}>
           <Text style={[styles.headerTitle, { fontFamily: fonts.bold }]}>Аккаунт</Text>
@@ -112,14 +112,13 @@ function MenuItem({ icon, title, subtitle, onPress, last, badge }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: 'transparent' },
   
-  // Хедер
+
   header: { paddingHorizontal: 16, paddingBottom: 16 },
   headerPill: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 22, paddingVertical: 14 },
   headerTitle: { color: '#FFFFFF', fontSize: 18 },
   
   content: { paddingHorizontal: 16, paddingBottom: 40 },
-  
-  // Овальная карточка профиля
+
   profileCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: 32, padding: 16, borderWidth: 1, borderColor: '#E0E0E0', marginBottom: 24 },
   avatar: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F0FDF4' },
   avatarText: { color: '#247F2D', fontSize: 24 },
@@ -130,7 +129,7 @@ const styles = StyleSheet.create({
   
   sectionTitle: { fontSize: 13, color: '#247F2D', textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 12, marginBottom: 8, marginLeft: 4 },
   
-  // Овальные группы
+
   group: { backgroundColor: '#FFFFFF', borderRadius: 24, borderWidth: 1, borderColor: '#E0E0E0', overflow: 'hidden' },
   menuItem: { flexDirection: 'row', alignItems: 'center', padding: 16 },
   menuItemBorder: { borderBottomWidth: 1, borderBottomColor: '#F0F0F0' },
