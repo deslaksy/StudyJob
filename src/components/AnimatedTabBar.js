@@ -17,13 +17,12 @@ const TABS = [
   { name: 'Аккаунт', icon: 'person' },
 ];
 
-// Все цвета СВЕТЛЕЕ фона таба (#1A5A2A)
+
 const TAB_COLORS = ['#64D100', '#3EA03E', '#2A8A35', '#227A2C'];
 
 export default function AnimatedTabBar({ state, navigation }) {
   const { progress } = useTabColor();
 
-  // Плавно двигаем при смене вкладки
   useEffect(() => {
     if (progress) {
       progress.value = withTiming(state.index, { duration: 300 });
@@ -44,7 +43,7 @@ export default function AnimatedTabBar({ state, navigation }) {
     <View style={styles.wrapper} pointerEvents="box-none">
       <View style={styles.capsule}>
         
-        {/* Активная подложка */}
+    
         <Animated.View style={[styles.activePill, { width: TAB_WIDTH }, translateX]}>
           <Animated.View style={[styles.activePillInner, bgStyle]} />
         </Animated.View>
@@ -100,7 +99,7 @@ const styles = StyleSheet.create({
     width: CAPSULE_WIDTH, 
     height: 56, 
     borderRadius: 28, 
-    backgroundColor: '#1A5A2A', // Тёмный фон таба
+    backgroundColor: '#1A5A2A', 
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 6 },
