@@ -60,7 +60,7 @@ export default function StudentHome({ user }) {
           />
         }
       >
-        {/* Приветствие */}
+      
         <View style={styles.header}>
           <Text style={[styles.greeting, { fontFamily: fonts.regular }]}>
             Привет, {user.name}
@@ -70,7 +70,7 @@ export default function StudentHome({ user }) {
           </Text>
         </View>
 
-        {/* Поиск */}
+
         <View style={styles.searchWrap}>
           <Ionicons name="search" size={18} color="rgba(255,255,255,0.7)" />
           <TextInput
@@ -82,12 +82,12 @@ export default function StudentHome({ user }) {
           />
         </View>
 
-        {/* Заголовок списка */}
+     
         <Text style={[styles.sectionTitle, { fontFamily: fonts.semiBold }]}>
           Вакансии
         </Text>
 
-        {/* Список вакансий */}
+      
         {loading ? (
           <ActivityIndicator size="large" color="#FFFFFF" style={{ marginTop: 40 }} />
         ) : visible.length === 0 ? (
@@ -108,12 +108,12 @@ export default function StudentHome({ user }) {
               onPress={() => navigation.navigate('VacancyDetail', { vacancy: v })}
               style={styles.card}
             >
-              {/* Иконка в круге */}
+            
               <View style={styles.cardIconCircle}>
                 <Ionicons name="briefcase" size={22} color="#FFFFFF" />
               </View>
 
-              {/* Текст */}
+     
               <View style={styles.cardBody}>
                 <Text
                   style={[styles.cardTitle, { fontFamily: fonts.bold }, textShadowSoft]}
@@ -141,7 +141,7 @@ export default function StudentHome({ user }) {
                 </View>
               </View>
 
-              {/* Стрелка */}
+         
               <Ionicons
                 name="chevron-forward"
                 size={20}
@@ -151,7 +151,7 @@ export default function StudentHome({ user }) {
           ))
         )}
 
-        {/* Отступ снизу — чтобы капсула не перекрывала контент */}
+  
         <View style={{ height: 120 }} />
       </ScrollView>
     </View>
@@ -207,18 +207,17 @@ const styles = StyleSheet.create({
     textShadowRadius: 3,
   },
 
-  // Карточка — зелёный овал
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#102D24',
-    borderRadius: 50,          // почти овал
+    borderRadius: 50,        
     paddingVertical: 16,
     paddingHorizontal: 18,
     marginBottom: 12,
     borderWidth: 1,
     borderColor: 'rgba(57, 255, 20, 0.15)',
-    // Тень
+  
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
