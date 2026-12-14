@@ -22,7 +22,7 @@ import { fonts } from '../theme';
 
 const TAB_COLORS = ['#64D100', '#3EA03E', '#247F2D', '#1A5A2A'];
 
-// Оплата: сумма в рублях + период
+
 const PERIODS = [
   { key: 'hour', label: 'в час', suffix: '/час' },
   { key: 'shift', label: 'за смену', suffix: '/смену' },
@@ -76,7 +76,7 @@ export default function HomeScreen({ user }) {
       const data = await fetchVacancies();
       let filtered = canCreate ? data.filter(v => v.customer_id === user.id) : data;
 
-      // Вакансии, на которые студент откликнулся, закрепляются сверху и помечаются
+ 
       if (user.role === 'student') {
         const mine = await fetchMyResponses().catch(() => []);
         const ids = mine.map(r => r.vacancy_id);
@@ -92,7 +92,7 @@ export default function HomeScreen({ user }) {
     }
   };
 
-  // Обновляем список при каждом возврате на вкладку (например, после отклика)
+
   useFocusEffect(useCallback(() => { load(); }, []));
 
   const scrollToTop = () => {
@@ -109,7 +109,7 @@ export default function HomeScreen({ user }) {
     load();
   };
 
-  // Анимация хедера
+
   const headerStyle = useAnimatedStyle(() => {
     const p = progress ? progress.value : 0;
     return {
