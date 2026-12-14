@@ -78,7 +78,6 @@ export default function SearchScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Верхняя строка — поле ввода */}
       <View style={styles.topRow}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
